@@ -6,17 +6,11 @@ from sklearn.preprocessing import LabelEncoder
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-# =====================================
-# 1. Carregar o dataset
-# =====================================
 df = pd.read_csv("mushroom.csv", sep=";")
 
 print("Quantidade de registros:", len(df))
 print("Quantidade de colunas:", len(df.columns))
 
-# =====================================
-# 2. Tratar valores faltantes
-# =====================================
 print("\nValores '?' em stalk-root:")
 print((df["stalk-root"] == "?").sum())
 
@@ -28,9 +22,6 @@ df["stalk-root"] = df["stalk-root"].fillna(
     df["stalk-root"].mode()[0]
 )
 
-# =====================================
-# 3. Converter atributos categóricos
-# =====================================
 encoders = {}
 
 for coluna in df.columns:
@@ -38,15 +29,11 @@ for coluna in df.columns:
     df[coluna] = le.fit_transform(df[coluna])
     encoders[coluna] = le
 
-# =====================================
-# 4. Separar atributos e alvo
-# =====================================
+
 X = df.drop("mushroom_type", axis=1)
 y = df["mushroom_type"]
 
-# =====================================
-# 5. Divisão treino e teste
-# =====================================
+
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -55,23 +42,17 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-# =====================================
-# 6. Treinar modelo
-# =====================================
+
 modelo = DecisionTreeClassifier(
     random_state=42
 )
 
 modelo.fit(X_train, y_train)
 
-# =====================================
-# 7. Fazer previsões
-# =====================================
+
 y_pred = modelo.predict(X_test)
 
-# =====================================
-# 8. Avaliação
-# =====================================
+
 acc = accuracy_score(y_test, y_pred)
 
 print("\n==============================")
@@ -86,9 +67,7 @@ print(confusion_matrix(y_test, y_pred))
 print("\nRelatório de Classificação:")
 print(classification_report(y_test, y_pred))
 
-# =====================================
-# 9. Exemplo de previsão
-# =====================================
+
 amostra = X_test.iloc[[0]]
 
 resultado = modelo.predict(amostra)[0]
